@@ -15,7 +15,7 @@ export default function ChonHanhDongXanh({
   capNhatSoLuongHanhDongXanh
 }: GreenActionSelectionProps) {
   return (
-    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-green-600 shadow-sm space-y-5 animate-fadeIn">
+    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-green-600 shadow-sm space-y-5 animate-fadeIn max-md:p-4 md:max-lg:p-6">
       <div>
         <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center space-x-2">
           <Leaf className="w-4 h-4 text-green-600 animate-spin-slow" />
@@ -37,9 +37,9 @@ export default function ChonHanhDongXanh({
           const displayQuantity = Math.max(1, quantity);
 
           return (
-            <div key={action.id} className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div key={action.id} className="flex flex-col lg:flex-row lg:items-center gap-3">
               <label
-                className={`flex-1 flex items-center justify-between gap-3 p-3.5 rounded-xl border transition-all cursor-pointer group ${
+                className={`flex-1 flex items-center justify-between gap-3 max-md:flex-col max-md:items-start p-3.5 rounded-xl border transition-all cursor-pointer group max-lg:min-w-0 ${
                   isSelected ? 'border-green-500 bg-green-50/40' : 'border-slate-100 hover:border-green-200'
                 }`}
               >

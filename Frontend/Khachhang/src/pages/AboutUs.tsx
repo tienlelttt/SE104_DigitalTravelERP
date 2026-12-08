@@ -1,68 +1,68 @@
 export default function AboutUs() {
   return (
-    <div className="min-h-screen bg-gray-50 py-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+    <div className="min-h-screen bg-gray-50 py-16 max-md:py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-md:px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-md:gap-6 md:max-lg:gap-8 max-lg:min-w-0">
           <div>
-            <h1 className="text-5xl font-extrabold text-gray-900 mb-6">
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-6">
               Về Chúng Tôi
             </h1>
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+            <p className="text-lg max-md:text-base text-gray-700 mb-6 leading-relaxed">
               Digital Travel ERP là hệ thống quản lý du lịch toàn diện, được xây dựng với sứ mệnh
               mang đến trải nghiệm du lịch thông minh, bền vững cho người Việt Nam.
             </p>
-            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+            <p className="text-lg max-md:text-base text-gray-700 mb-6 leading-relaxed">
               Chúng tôi kết hợp công nghệ hiện đại với trách nhiệm môi trường, tạo ra một nền tảng
               du lịch không chỉ tiện lợi mà còn góp phần bảo vệ thiên nhiên cho thế hệ tương lai.
             </p>
 
-            <div className="grid grid-cols-2 gap-6 mt-8">
-              <div className="text-center p-6 bg-blue-50 rounded-xl">
-                <div className="text-4xl font-extrabold text-blue-600 mb-2">10K+</div>
+            <div className="grid grid-cols-2 gap-6 mt-8 max-lg:min-w-0">
+              <div className="text-center p-6 bg-blue-50 rounded-xl max-md:p-4 md:max-lg:p-6">
+                <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-blue-600 mb-2">10K+</div>
                 <div className="text-gray-700 font-medium">Khách hàng</div>
               </div>
-              <div className="text-center p-6 bg-green-50 rounded-xl">
-                <div className="text-4xl font-extrabold text-green-600 mb-2">500+</div>
+              <div className="text-center p-6 bg-green-50 rounded-xl max-md:p-4 md:max-lg:p-6">
+                <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-green-600 mb-2">500+</div>
                 <div className="text-gray-700 font-medium">Tour du lịch</div>
               </div>
-              <div className="text-center p-6 bg-purple-50 rounded-xl">
-                <div className="text-4xl font-extrabold text-purple-600 mb-2">4.8★</div>
+              <div className="text-center p-6 bg-purple-50 rounded-xl max-md:p-4 md:max-lg:p-6">
+                <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-purple-600 mb-2">4.8★</div>
                 <div className="text-gray-700 font-medium">Đánh giá</div>
               </div>
-              <div className="text-center p-6 bg-yellow-50 rounded-xl">
-                <div className="text-4xl font-extrabold text-yellow-600 mb-2">98%</div>
+              <div className="text-center p-6 bg-yellow-50 rounded-xl max-md:p-4 md:max-lg:p-6">
+                <div className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-yellow-600 mb-2">98%</div>
                 <div className="text-gray-700 font-medium">Hài lòng</div>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4 max-lg:min-w-0">
             <img
               src="https://images.unsplash.com/photo-1603477849227-705c424d1d80?w=400"
               alt="Du lịch biển"
-              className="rounded-2xl shadow-lg h-64 w-full object-cover"
+              className="rounded-2xl shadow-lg h-64 max-md:h-40 w-full object-cover"
             />
             <img
               src="https://images.unsplash.com/photo-1586500036706-41963de24d8b?w=400"
               alt="Thiên nhiên"
-              className="rounded-2xl shadow-lg h-64 w-full object-cover mt-8"
+              className="rounded-2xl shadow-lg h-64 max-md:h-40 w-full object-cover mt-8"
             />
             <img
               src="https://images.unsplash.com/photo-1541417904950-b855846fe074?w=400"
               alt="Bãi biển"
-              className="rounded-2xl shadow-lg h-64 w-full object-cover -mt-8"
+              className="rounded-2xl shadow-lg h-64 max-md:h-40 w-full object-cover -mt-8"
             />
             <img
               src="https://images.unsplash.com/photo-1586500036065-bdaeac7a4feb?w=400"
               alt="Cây dừa"
-              className="rounded-2xl shadow-lg h-64 w-full object-cover"
+              className="rounded-2xl shadow-lg h-64 max-md:h-40 w-full object-cover"
             />
           </div>
         </div>
 
         {/* Mission & Vision */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="bg-white p-8 rounded-xl shadow-lg">
+        <div className="mt-20 max-md:mt-10 grid grid-cols-1 lg:grid-cols-3 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
+          <div className="bg-white p-8 rounded-xl shadow-lg max-md:p-4 md:max-lg:p-6">
             <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
               <span className="text-3xl">🎯</span>
             </div>
@@ -73,7 +73,7 @@ export default function AboutUs() {
             </p>
           </div>
 
-          <div className="bg-white p-8 rounded-xl shadow-lg">
+          <div className="bg-white p-8 rounded-xl shadow-lg max-md:p-4 md:max-lg:p-6">
             <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4">
               <span className="text-3xl">👁️</span>
             </div>
@@ -84,7 +84,7 @@ export default function AboutUs() {
             </p>
           </div>
 
-          <div className="bg-white p-8 rounded-xl shadow-lg">
+          <div className="bg-white p-8 rounded-xl shadow-lg max-md:p-4 md:max-lg:p-6">
             <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mb-4">
               <span className="text-3xl">💎</span>
             </div>
@@ -97,22 +97,22 @@ export default function AboutUs() {
         </div>
 
         {/* Team */}
-        <div className="mt-20">
-          <h2 className="text-4xl font-extrabold text-center text-gray-900 mb-4">
+        <div className="mt-20 max-md:mt-10">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-center text-gray-900 mb-4">
             Đội Ngũ Của Chúng Tôi
           </h2>
           <p className="text-center text-lg text-gray-600 mb-12 max-w-2xl mx-auto">
             Đội ngũ chuyên nghiệp với nhiều năm kinh nghiệm trong ngành du lịch và công nghệ
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
             {[
               { name: 'Nguyễn Văn A', role: 'CEO & Founder', avatar: '👨‍💼' },
               { name: 'Trần Thị B', role: 'CTO', avatar: '👩‍💻' },
               { name: 'Lê Văn C', role: 'Head of Operations', avatar: '👨‍💼' },
               { name: 'Phạm Thị D', role: 'Head of Marketing', avatar: '👩‍💼' }
             ].map((member, idx) => (
-              <div key={idx} className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-xl transition-shadow">
+              <div key={idx} className="bg-white p-6 rounded-xl shadow-lg text-center hover:shadow-xl transition-shadow max-md:p-4 md:max-lg:p-6">
                 <div className="w-24 h-24 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center mx-auto mb-4 text-4xl">
                   {member.avatar}
                 </div>

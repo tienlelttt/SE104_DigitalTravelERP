@@ -60,11 +60,11 @@ export default function FAQModal({ onClose }: FAQModalProps) {
   ];
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden">
+    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 customer-modal">
+      <div className="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-hidden max-lg:flex max-lg:flex-col">
         {/* Header */}
-        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4 flex justify-between items-center">
-          <h2 className="text-2xl font-bold">Trợ Giúp & Thông Tin</h2>
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-4 flex justify-between items-center max-md:px-4">
+          <h2 className="text-2xl max-md:text-lg font-bold">Trợ Giúp & Thông Tin</h2>
           <button
             onClick={onClose}
             className="p-2 hover:bg-white/20 rounded-lg transition-colors"
@@ -78,7 +78,7 @@ export default function FAQModal({ onClose }: FAQModalProps) {
           <div className="flex">
             <button
               onClick={() => setActiveTab('faq')}
-              className={`flex-1 px-6 py-4 font-semibold transition-colors ${
+              className={`flex-1 px-6 py-4 font-semibold transition-colors max-md:px-4 max-lg:min-w-0 ${
                 activeTab === 'faq'
                   ? 'text-blue-600 border-b-2 border-blue-600 bg-white'
                   : 'text-gray-600 hover:text-gray-900'
@@ -88,7 +88,7 @@ export default function FAQModal({ onClose }: FAQModalProps) {
             </button>
             <button
               onClick={() => setActiveTab('why')}
-              className={`flex-1 px-6 py-4 font-semibold transition-colors ${
+              className={`flex-1 px-6 py-4 font-semibold transition-colors max-md:px-4 max-lg:min-w-0 ${
                 activeTab === 'why'
                   ? 'text-blue-600 border-b-2 border-blue-600 bg-white'
                   : 'text-gray-600 hover:text-gray-900'
@@ -100,7 +100,7 @@ export default function FAQModal({ onClose }: FAQModalProps) {
         </div>
 
         {/* Content */}
-        <div className="p-6 overflow-y-auto max-h-[calc(90vh-160px)]">
+        <div className="p-6 max-lg:flex-1 max-lg:min-h-0 overflow-y-auto max-h-[calc(90vh-160px)] max-md:p-4 md:max-lg:p-6">
           {activeTab === 'faq' ? (
             <>
               <div className="space-y-4">
@@ -129,9 +129,9 @@ export default function FAQModal({ onClose }: FAQModalProps) {
               </div>
             </>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-lg:min-w-0">
               {whyChooseUs.map((feature, idx) => (
-                <div key={idx} className="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-blue-100">
+                <div key={idx} className="bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl shadow-sm hover:shadow-md transition-shadow border border-blue-100 max-md:p-4 md:max-lg:p-6">
                   <div className="text-5xl mb-4">{feature.icon}</div>
                   <h3 className="font-bold text-xl text-gray-900 mb-2">{feature.title}</h3>
                   <p className="text-gray-600">{feature.desc}</p>

@@ -283,10 +283,10 @@ export default function ChiTietTour() {
   if (error || !tour) {
     return (
       <div className="min-h-screen bg-slate-50 pt-28 px-4">
-        <div className="max-w-3xl mx-auto bg-white border border-slate-100 rounded-2xl p-8 text-center shadow-sm">
+        <div className="max-w-3xl mx-auto bg-white border border-slate-100 rounded-2xl p-8 text-center shadow-sm max-md:p-4 md:max-lg:p-6">
           <h1 className="text-xl font-black text-slate-900">Không tìm thấy tour</h1>
           <p className="text-sm text-slate-500 mt-2">{error || 'Tour không tồn tại trong hệ thống.'}</p>
-          <Link to="/" className="inline-flex items-center gap-2 mt-6 text-blue-600 font-bold text-sm">
+          <Link to="/" className="inline-flex items-center gap-2 max-md:gap-1 mt-6 text-blue-600 font-bold text-sm">
             <ArrowLeft className="w-4 h-4" />
             Quay về trang chủ
           </Link>
@@ -299,12 +299,12 @@ export default function ChiTietTour() {
     <div className="min-h-screen bg-slate-50/50 pb-16 font-sans">
       {/* Sticky Quick Access Bar */}
       <div className="bg-white/90 backdrop-blur-md border-b border-slate-150 sticky top-16 z-40 transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between max-lg:flex-wrap max-lg:gap-2 max-md:px-4">
           <Link to="/" className="inline-flex items-center text-slate-600 hover:text-blue-600 transition-colors font-bold text-sm">
             <ArrowLeft className="w-4 h-4 mr-2" />
             <span>Danh sách Tour</span>
           </Link>
-          <div className="flex items-center space-x-6">
+          <div className="flex items-center space-x-6 max-md:flex-wrap max-md:gap-2 max-md:space-x-0">
             <span className="hidden sm:inline text-xs font-black text-slate-500 uppercase tracking-widest bg-slate-100 px-3 py-1 rounded-full">
               Khởi hành: {formatDate(tour.departureDate)}
             </span>
@@ -314,11 +314,11 @@ export default function ChiTietTour() {
 
 
       {/* Prominent Tour Title Header Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-1 animate-fadeIn">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-1 animate-fadeIn max-md:px-4">
         <div className="space-y-3">
 
           {/* Nổi bật tên Tour */}
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-3xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
             {tour.name}
           </h1>
 
@@ -340,8 +340,8 @@ export default function ChiTietTour() {
       </div>
 
       {/* Dynamic Premium Image Gallery (Grid-based Bento Layout) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[350px] sm:h-[480px] rounded-3xl overflow-hidden shadow-xl border border-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 max-md:px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4 h-[350px] sm:h-[480px] rounded-3xl overflow-hidden shadow-xl border border-white max-lg:min-w-0">
 
           {/* Main Large View */}
           <div className="lg:col-span-3 relative group h-full">
@@ -402,14 +402,14 @@ export default function ChiTietTour() {
       </div>
 
       {/* Main Content Sections */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 max-md:px-4 max-md:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
 
           {/* Left Column - Detailed Itinerary and Information */}
           <div className="lg:col-span-2 space-y-8">
 
             {/* Quick Tour Highlights */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6 max-md:p-4 md:max-lg:p-6">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center space-x-3">
                 <span className="w-8 h-8 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
                   <Compass className="w-5 h-5 text-blue-600" />
@@ -420,7 +420,7 @@ export default function ChiTietTour() {
                 {tour.description}
               </p>
 
-              <div className="grid grid-cols-3 gap-3 pt-3">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 max-lg:min-w-0">
                 <div className="bg-gradient-to-br from-blue-50 to-indigo-50/50 p-4 rounded-2xl border border-blue-100/50 text-center space-y-1">
                   <span className="block text-slate-500 text-[10px] font-bold uppercase tracking-wider">Thời gian</span>
                   <span className="block text-slate-900 font-extrabold text-xs sm:text-sm">{tour.duration}</span>
@@ -438,7 +438,7 @@ export default function ChiTietTour() {
                 </div>
               </div>
             </div>
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6 max-md:p-4 md:max-lg:p-6">
               <h2 className="text-xl sm:text-2xl font-black text-slate-900 flex items-center space-x-3">
                 <span className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
                   <MapPin className="w-5 h-5 text-indigo-600" />
@@ -473,11 +473,11 @@ export default function ChiTietTour() {
 
             {/* Detailed Timeline Modal */}
             {showItineraryModal && (
-              <div className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4 animate-fadeIn">
+              <div className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4 animate-fadeIn customer-modal">
                 <div className="bg-white rounded-[2rem] max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden relative shadow-2xl border border-slate-100">
 
                   {/* Modal Header */}
-                  <div className="px-6 py-4.5 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10">
+                  <div className="px-6 py-4.5 border-b border-slate-100 flex items-center justify-between bg-white sticky top-0 z-10 max-md:px-4">
                     <h3 className="text-xl font-black text-slate-900">LỊCH TRÌNH</h3>
                     <button
                       onClick={() => setShowItineraryModal(false)}
@@ -488,7 +488,7 @@ export default function ChiTietTour() {
                   </div>
 
                   {/* Modal Scrollable Content */}
-                  <div className="flex-1 overflow-y-auto p-6 scrollbar-thin space-y-8">
+                  <div className="flex-1 overflow-y-auto p-6 scrollbar-thin space-y-8 max-md:p-4 md:max-lg:p-6 max-lg:min-w-0">
                     <div className="relative pl-5 sm:pl-7 border-l border-slate-200 ml-3 space-y-10 py-2">
 
                       {tour.itinerary.map((day: any) => {
@@ -582,8 +582,8 @@ export default function ChiTietTour() {
             )}
 
             {/* Inclusions and Exclusions */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm max-md:p-4 md:max-lg:p-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
                 <div className="space-y-4">
                   <span className="block font-black text-slate-900 text-sm uppercase tracking-wide flex items-center space-x-1.5">
                     <span className="w-2 h-2 rounded-full bg-green-500" />
@@ -617,7 +617,7 @@ export default function ChiTietTour() {
 
             {/* Eco Commitments section */}
             {tour.greenActions && tour.greenActions.length > 0 && (
-              <div className="bg-gradient-to-r from-green-50 to-emerald-50/50 rounded-3xl p-6 sm:p-8 border border-green-150 shadow-sm space-y-6">
+              <div className="bg-gradient-to-r from-green-50 to-emerald-50/50 rounded-3xl p-6 sm:p-8 border border-green-150 shadow-sm space-y-6 max-md:p-4 md:max-lg:p-6">
                 <div className="flex items-center space-x-3.5">
                   <div className="w-10 h-10 bg-green-500 text-white rounded-2xl flex items-center justify-center shadow-md flex-shrink-0">
                     <Leaf className="w-5 h-5 animate-pulse" />
@@ -628,7 +628,7 @@ export default function ChiTietTour() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-lg:min-w-0">
                   {tour.greenActions.map((action) => (
                     <div key={action.id} className="bg-white p-4.5 rounded-2xl border border-green-100/80 shadow-sm space-y-2">
                       <div className="flex items-center justify-between gap-2">
@@ -645,7 +645,7 @@ export default function ChiTietTour() {
             )}
 
             {/* Highly Authentic Customer Reviews */}
-            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6">
+            <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-sm space-y-6 max-md:p-4 md:max-lg:p-6">
               {/* Streamlined Airbnb-style Header */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                 <div className="space-y-1">
@@ -711,7 +711,7 @@ export default function ChiTietTour() {
                           </span>
                         </div>
 
-                        <div className="min-w-0 flex-1 space-y-2">
+                        <div className="min-w-0 flex-1 space-y-2 max-lg:min-w-0">
                           <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
                             <div className="min-w-0">
                               <div className="flex flex-wrap items-center gap-2">
@@ -796,7 +796,7 @@ export default function ChiTietTour() {
               {/* Review Pagination Controls */}
               {totalReviewPages > 1 && (
                 <div className="mt-8 flex items-center justify-center pt-4 border-t border-slate-100">
-                  <nav aria-label="Phân trang đánh giá" className="inline-flex items-center gap-2">
+                  <nav aria-label="Phân trang đánh giá" className="inline-flex items-center gap-2 max-md:gap-1">
                     <button
                       type="button"
                       onClick={() => setReviewPage(Math.max(1, reviewPage - 1))}
@@ -849,7 +849,7 @@ export default function ChiTietTour() {
 
           {/* Right Column - Premium Sticky Pricing Card */}
           <div className="lg:col-span-1">
-            <div className="bg-gradient-to-b from-white to-slate-50/50 rounded-[2.5rem] shadow-xl p-6 sticky top-24 border border-slate-200 space-y-6">
+            <div className="bg-gradient-to-b from-white to-slate-50/50 rounded-[2.5rem] shadow-xl p-6 sticky top-24 max-lg:static border border-slate-200 space-y-6 max-md:p-4 md:max-lg:p-6">
 
               <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm text-center space-y-2">
                 {tour.originalPrice && (

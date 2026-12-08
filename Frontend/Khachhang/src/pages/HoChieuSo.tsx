@@ -821,15 +821,15 @@ export default function HoChieuSo() {
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-md:px-4">
 
         {/* Header Passport Card */}
-        <div className="bg-gradient-to-r from-blue-100/95 via-indigo-80/90 to-sky-100/95 rounded-3xl shadow-[0_20px_50px_rgba(59,130,246,0.15)] p-6 sm:p-8 mb-8 border border-blue-200 relative overflow-hidden backdrop-blur-xl">
+        <div className="bg-gradient-to-r from-blue-100/95 via-indigo-80/90 to-sky-100/95 rounded-3xl shadow-[0_20px_50px_rgba(59,130,246,0.15)] p-6 sm:p-8 mb-8 border border-blue-200 relative overflow-hidden backdrop-blur-xl max-md:p-4 md:max-lg:p-6">
           <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400/15 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-indigo-400/15 rounded-full blur-2xl -ml-24 -mb-24 pointer-events-none"></div>
 
           <div className="relative flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start space-y-4 sm:space-y-0 sm:space-x-5 text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start max-md:w-full space-y-4 sm:space-y-0 sm:space-x-5 text-center sm:text-left">
               <div className="w-20 h-20 bg-gradient-to-br from-blue-600 to-indigo-600 rounded-full flex items-center justify-center shadow-md border-2 border-white flex-shrink-0">
                 <User className="w-10 h-10 text-white" />
               </div>
@@ -860,14 +860,14 @@ export default function HoChieuSo() {
             </div>
 
             <div className="flex flex-wrap items-center justify-center lg:justify-end gap-3.5 w-full lg:w-auto">
-              <div className="text-center bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-100 shadow-sm min-w-[130px] flex-1 sm:flex-initial">
+              <div className="text-center bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-100 shadow-sm min-w-[130px] flex-1 sm:flex-initial max-lg:min-w-0">
                 <p className="text-slate-450 text-[10px] uppercase tracking-wider mb-2 font-bold">Hạng Thành Viên</p>
                 <span className={`inline-block px-3 py-1 rounded-lg text-xs font-black uppercase ${layMauHangThanhVien(profile.membershipTier)}`}>
                   {layTenHangThanhVienVi(profile.membershipTier)}
                 </span>
               </div>
 
-              <div className="bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center justify-center min-w-[150px] min-h-[76px] flex-1 sm:flex-initial">
+              <div className="bg-white/80 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-100 shadow-sm flex flex-col items-center justify-center min-w-[150px] min-h-[76px] flex-1 sm:flex-initial max-lg:min-w-0">
                 <span className="text-emerald-700 text-[10px] uppercase tracking-wider mb-1.5 font-bold flex items-center">
                   <Star className="w-3.5 h-3.5 mr-1 text-emerald-500 fill-current" />
                   Điểm Thưởng Xanh
@@ -884,10 +884,10 @@ export default function HoChieuSo() {
         {/* Navigation Tabs */}
         <div className="bg-white rounded-2xl shadow-xl border border-gray-100 mb-8 overflow-hidden">
           <div className="border-b border-gray-200 bg-gray-50/50">
-            <nav className="flex flex-col sm:flex-row">
+            <nav className="max-lg:grid max-lg:grid-cols-2 lg:flex lg:flex-row">
               <button
                 onClick={() => setActiveTab('profile')}
-                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm ${activeTab === 'profile'
+                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm max-md:px-4 max-lg:min-w-0 ${activeTab === 'profile'
                   ? 'text-blue-600 border-b-2 border-blue-600 bg-white shadow-sm'
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100/50'
                   }`}
@@ -897,7 +897,7 @@ export default function HoChieuSo() {
               </button>
               <button
                 onClick={() => setActiveTab('bookings')}
-                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm ${activeTab === 'bookings'
+                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm max-md:px-4 max-lg:min-w-0 ${activeTab === 'bookings'
                   ? 'text-blue-600 border-b-2 border-blue-600 bg-white shadow-sm'
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100/50'
                   }`}
@@ -907,7 +907,7 @@ export default function HoChieuSo() {
               </button>
               <button
                 onClick={() => setActiveTab('vouchers')}
-                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm ${activeTab === 'vouchers'
+                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm max-md:px-4 max-lg:min-w-0 ${activeTab === 'vouchers'
                   ? 'text-blue-600 border-b-2 border-blue-600 bg-white shadow-sm'
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100/50'
                   }`}
@@ -917,7 +917,7 @@ export default function HoChieuSo() {
               </button>
               <button
                 onClick={() => setActiveTab('complaints')}
-                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm ${activeTab === 'complaints'
+                className={`flex-1 py-4 px-6 text-center font-bold transition-all flex items-center justify-center space-x-2 text-sm max-md:px-4 max-lg:min-w-0 ${activeTab === 'complaints'
                   ? 'text-blue-600 border-b-2 border-blue-600 bg-white shadow-sm'
                   : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100/50'
                   }`}
@@ -928,12 +928,12 @@ export default function HoChieuSo() {
             </nav>
           </div>
 
-          <div className="p-8">
+          <div className="p-8 max-md:p-4 md:max-lg:p-6">
 
             {/* Profile Tab */}
             {activeTab === 'profile' && (
               <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+                <div className="flex flex-col items-start max-lg:gap-3 lg:flex-row lg:items-center justify-between pb-4 border-b border-gray-100">
                   <div>
                     <h2 className="text-xl font-extrabold text-gray-900">Chi tiết Hồ sơ du lịch</h2>
                     <p className="text-sm text-gray-600 mt-1">Thông tin này được sử dụng tự động điền mẫu khi đặt tour.</p>
@@ -967,7 +967,7 @@ export default function HoChieuSo() {
                   )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-lg:min-w-0">
                   <div className="md:col-span-2">
                     <label className="block text-sm font-bold text-gray-700 mb-2">Họ và tên</label>
                     <input
@@ -1071,7 +1071,7 @@ export default function HoChieuSo() {
                 <div className="border-t border-gray-100 pt-6 flex justify-center">
                   <button
                     onClick={() => { setShowChangePassword(true); setPasswordError(''); setPasswordSuccess(false); setCurrentPassword(''); setNewPassword(''); setConfirmNewPassword(''); }}
-                    className="w-56 px-6 py-2.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-xl transition-all font-bold text-sm shadow-sm text-center"
+                    className="w-56 px-6 py-2.5 bg-blue-100 text-blue-700 hover:bg-blue-200 rounded-xl transition-all font-bold text-sm shadow-sm text-center max-md:px-4"
                   >
                     Đổi mật khẩu
                   </button>
@@ -1082,13 +1082,13 @@ export default function HoChieuSo() {
             {/* Bookings Tab */}
             {activeTab === 'bookings' && (
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-gray-100 gap-4">
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between pb-4 border-b border-gray-100 gap-4">
                   <div>
                     <h2 className="text-xl font-extrabold text-gray-900">Chuyến đi của tôi</h2>
                     <p className="text-sm text-gray-600 mt-1">Danh sách tour bạn đang đăng ký hoặc đã hoàn thành.</p>
                   </div>
 
-                  <div className="flex flex-col md:flex-row gap-3">
+                  <div className="flex flex-col lg:flex-row gap-3">
                     {/* Search bar */}
                     <div className="relative">
                       <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
@@ -1097,7 +1097,7 @@ export default function HoChieuSo() {
                         placeholder="Tìm theo tên tour, mã..."
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
-                        className="w-full md:w-64 pl-10 pr-4 py-2 bg-white border border-slate-200 text-xs font-bold rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all shadow-sm"
+                        className="w-full lg:w-64 pl-10 pr-4 py-2 bg-white border border-slate-200 text-xs font-bold rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-600 transition-all shadow-sm"
                       />
                     </div>
 
@@ -1125,22 +1125,22 @@ export default function HoChieuSo() {
                 </div>
 
                 {filteredBookings.length === 0 ? (
-                  <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed">
+                  <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed max-md:py-10">
                     <Calendar className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                     <p className="text-gray-500 font-medium">Không tìm thấy chuyến đi nào thỏa mãn</p>
                   </div>
                 ) : (
                   <div className="space-y-6">
                     {pagedBookings.map((booking) => (
-                      <div key={booking.id} className="bg-white hover:shadow-lg transition-all rounded-2xl p-6 border border-gray-100 flex flex-col md:flex-row gap-6">
+                      <div key={booking.id} className="bg-white hover:shadow-lg transition-all rounded-2xl p-6 border border-gray-100 flex flex-col lg:flex-row gap-6 max-md:p-4 md:max-lg:p-6">
                         <img
                           src={booking.tourImage}
                           alt={booking.tourName}
-                          className="w-full md:w-44 h-36 object-cover rounded-xl shadow-inner border border-gray-100"
+                          className="w-full lg:w-44 h-36 object-cover rounded-xl shadow-inner border border-gray-100"
                         />
-                        <div className="flex-1 flex flex-col justify-between">
+                        <div className="flex-1 flex flex-col justify-between max-lg:min-w-0">
                           <div>
-                            <div className="flex items-start justify-between mb-2">
+                            <div className="flex items-start justify-between max-lg:flex-wrap max-lg:gap-2 mb-2">
                               <div>
                                 <h3 className="font-extrabold text-lg text-gray-900 leading-snug">{booking.tourName}</h3>
                                 <p className="text-gray-500 text-xs font-semibold mt-1">Mã đặt tour: <span className="font-mono text-blue-600 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-100">{booking.bookingCode}</span></p>
@@ -1148,7 +1148,7 @@ export default function HoChieuSo() {
                               {getStatusBadge(booking.status)}
                             </div>
 
-                            <div className="grid grid-cols-2 gap-x-6 gap-y-2 mt-4 text-sm text-gray-600">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 mt-4 text-sm text-gray-600 max-lg:min-w-0">
                               <div className="flex items-center">
                                 <Calendar className="w-4 h-4 mr-2 text-gray-400" />
                                 <span>Khởi hành: <strong className="text-gray-800">{formatDate(booking.departureDate)}</strong></span>
@@ -1224,7 +1224,7 @@ export default function HoChieuSo() {
                         <span className="text-xs font-bold text-slate-500">
                           Trang {currentBookingPage}/{totalBookingPages} • {filteredBookings.length} chuyến đi
                         </span>
-                        <nav aria-label="Phân trang chuyến đi" className="inline-flex items-center gap-2">
+                        <nav aria-label="Phân trang chuyến đi" className="inline-flex items-center gap-2 max-md:gap-1">
                           <button
                             type="button"
                             disabled={currentBookingPage === 1}
@@ -1272,7 +1272,7 @@ export default function HoChieuSo() {
             {/* Vouchers Tab */}
             {activeTab === 'vouchers' && (
               <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+                <div className="flex flex-col items-start max-lg:gap-3 lg:flex-row lg:items-center justify-between pb-4 border-b border-gray-100">
                   <div>
                     <h2 className="text-xl font-extrabold text-gray-900">Ví ưu đãi của tôi</h2>
                     <p className="text-sm text-gray-600 mt-1">Danh sách voucher của bạn hoặc quy đổi từ điểm xanh.</p>
@@ -1287,7 +1287,7 @@ export default function HoChieuSo() {
                 </div>
 
                 {vouchers.filter(v => v.status === 'active').length === 0 ? (
-                  <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed">
+                  <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed max-md:py-10">
                     <Ticket className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                     <p className="text-gray-500 font-medium">Bạn chưa có voucher khả dụng nào</p>
                     <button
@@ -1299,12 +1299,12 @@ export default function HoChieuSo() {
                     </button>
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-lg:min-w-0">
                     {vouchers.filter(v => v.status === 'active').map((voucher) => (
                       <div key={voucher.id} className="border-2 border-blue-500 rounded-2xl p-5 bg-gradient-to-br from-blue-50 to-white shadow-md flex flex-col justify-between hover:shadow-lg transition-all relative overflow-hidden">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-blue-500/5 rounded-full blur-xl pointer-events-none"></div>
                         <div>
-                          <div className="flex items-start justify-between mb-2">
+                          <div className="flex items-start justify-between max-lg:flex-wrap max-lg:gap-2 mb-2">
                             <div>
                               <h4 className="font-extrabold text-gray-900 text-base">{voucher.title}</h4>
                               <p className="text-blue-600 font-black text-2xl mt-1">
@@ -1341,7 +1341,7 @@ export default function HoChieuSo() {
             {/* Complaints Tab */}
             {activeTab === 'complaints' && (
               <div className="space-y-6">
-                <div className="flex items-center justify-between pb-4 border-b border-gray-100">
+                <div className="flex flex-col items-start max-lg:gap-3 lg:flex-row lg:items-center justify-between pb-4 border-b border-gray-100">
                   <div>
                     <h2 className="text-xl font-extrabold text-gray-900">Khiếu nại & Yêu cầu hỗ trợ</h2>
                     <p className="text-sm text-gray-600 mt-1">Theo dõi trạng thái giải quyết khiếu nại.</p>
@@ -1349,7 +1349,7 @@ export default function HoChieuSo() {
                 </div>
 
                 {complaints.length === 0 ? (
-                  <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed">
+                  <div className="text-center py-16 bg-gray-50 rounded-2xl border border-gray-200 border-dashed max-md:py-10">
                     <ShieldAlert className="w-12 h-12 text-gray-300 mx-auto mb-4" />
                     <p className="text-gray-500 font-medium">Bạn chưa gửi khiếu nại nào</p>
                     <p className="text-xs text-gray-400 mt-1">Để gửi khiếu nại, vui lòng vào tab "Lịch sử chuyến đi" và chọn khiếu nại cho các tour đã kết thúc.</p>
@@ -1357,7 +1357,7 @@ export default function HoChieuSo() {
                 ) : (
                   <div className="space-y-6">
                     {complaints.map((ticket) => (
-                      <div key={ticket.id} className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow">
+                      <div key={ticket.id} className="bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-md transition-shadow max-md:p-4 md:max-lg:p-6">
                         <div className="flex flex-wrap items-start justify-between gap-4 pb-4 border-b border-gray-100">
                           <div>
                             <div className="flex items-center space-x-2">
@@ -1462,8 +1462,8 @@ export default function HoChieuSo() {
 
       {/* Custom Premium OTP Verification Modal */}
       {showOtpModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-gray-100 relative text-center">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in customer-modal">
+          <div className="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl border border-gray-100 relative text-center max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => setShowOtpModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-50 transition-colors"
@@ -1505,7 +1505,7 @@ export default function HoChieuSo() {
                       document.getElementById(`otp-${idx - 1}`)?.focus();
                     }
                   }}
-                  className="w-12 h-12 text-center text-xl font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50"
+                  className="w-12 h-12 max-md:w-9 max-md:h-11 max-md:shrink-0 max-md:p-0 text-center text-xl font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50"
                 />
               ))}
             </div>
@@ -1545,8 +1545,8 @@ export default function HoChieuSo() {
 
       {/* Redeem Voucher Modal */}
       {showRedeemModal && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl max-w-2xl w-full p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 customer-modal">
+          <div className="bg-white rounded-3xl max-w-2xl w-full p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => setShowRedeemModal(false)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-50 transition-colors"
@@ -1554,12 +1554,12 @@ export default function HoChieuSo() {
               <X className="w-6 h-6" />
             </button>
 
-            <div className="flex items-center space-x-3 mb-6">
+            <div className="flex items-center space-x-3 mb-6 max-lg:pr-8">
               <div className="p-3 bg-green-50 rounded-2xl text-green-600">
                 <Gift className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-black text-gray-900">Quy đổi voucher bằng Điểm xanh</h2>
+                <h2 className="text-2xl max-md:text-xl font-black text-gray-900">Quy đổi voucher bằng Điểm xanh</h2>
                 <p className="text-sm text-gray-600">Sử dụng điểm tích lũy từ các hoạt động bảo vệ môi trường.</p>
               </div>
             </div>
@@ -1580,7 +1580,7 @@ export default function HoChieuSo() {
 
                 return (
                   <div key={voucher.id} className="border border-gray-200 rounded-2xl p-5 hover:border-blue-500 transition-all flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white hover:shadow-md">
-                    <div className="flex-1">
+                    <div className="flex-1 max-lg:min-w-0">
                       <h4 className="font-extrabold text-gray-900">{voucher.title}</h4>
                       <p className="text-blue-600 font-extrabold text-lg mt-1">
                         {voucher.discountType === 'percent'
@@ -1621,8 +1621,8 @@ export default function HoChieuSo() {
 
       {/* Use Voucher Modal */}
       {selectedVoucherForUse && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl max-w-4xl w-full p-8 max-h-[90vh] flex flex-col shadow-2xl relative animate-fade-in">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 customer-modal">
+          <div className="bg-white rounded-3xl max-w-4xl w-full p-8 max-h-[90vh] flex flex-col shadow-2xl relative animate-fade-in max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => setSelectedVoucherForUse(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-50 transition-colors"
@@ -1635,7 +1635,7 @@ export default function HoChieuSo() {
                 <Ticket className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-black text-gray-900">Tour đang áp dụng ưu đãi</h2>
+                <h2 className="text-2xl max-md:text-xl font-black text-gray-900">Tour đang áp dụng ưu đãi</h2>
                 <p className="text-sm text-gray-600">Voucher đang được tạm khóa để sử dụng đặt chỗ.</p>
               </div>
             </div>
@@ -1647,12 +1647,12 @@ export default function HoChieuSo() {
               <p className="text-blue-700 text-xs font-semibold mt-1 whitespace-pre-line">{selectedVoucherForUse.description}</p>
             </div>
 
-            <div className="overflow-y-auto flex-1 pr-2">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-2">
+            <div className="overflow-y-auto flex-1 pr-2 max-lg:min-w-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-2 max-lg:min-w-0">
                 {allTours.slice(0, 4).map((tour) => (
                   <div key={tour.id} className="border border-gray-200 rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:shadow-md transition-shadow bg-white">
                     <img src={tour.image} alt={tour.name} className="w-full sm:w-32 h-full object-cover" />
-                    <div className="p-4 flex-1 flex flex-col justify-between">
+                    <div className="p-4 flex-1 flex flex-col justify-between max-lg:min-w-0">
                       <div>
                         <h4 className="font-extrabold text-gray-950 text-sm line-clamp-2 leading-snug mb-1">{tour.name}</h4>
                         <div className="flex items-center text-xs text-gray-500 mb-2">
@@ -1660,7 +1660,7 @@ export default function HoChieuSo() {
                           {tour.destination}
                         </div>
                       </div>
-                      <div className="flex items-center justify-between mt-4">
+                      <div className="flex items-center justify-between max-lg:flex-wrap max-lg:gap-2 mt-4">
                         <span className="text-blue-600 font-extrabold text-sm">{formatPrice(tour.price)}</span>
                         <Link
                           to={`/tour/${tour.id}`}
@@ -1690,8 +1690,8 @@ export default function HoChieuSo() {
         const displayedDiscountAmount = selectedBookingForDetail.discountAmount || Math.max(0, displayedOriginalAmount - selectedBookingForDetail.totalAmount);
         const displayedPaymentAmount = selectedBookingForDetail.paymentAmount || selectedBookingForDetail.totalAmount;
         return (
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in">
-            <div className="bg-white rounded-3xl max-w-5xl w-full p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative">
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 animate-fade-in customer-modal">
+            <div className="bg-white rounded-3xl max-w-5xl w-full p-8 max-h-[90vh] overflow-y-auto shadow-2xl relative max-md:p-4 md:max-lg:p-6">
               <button
                 onClick={() => {
                   setSelectedBookingForDetail(null);
@@ -1702,17 +1702,17 @@ export default function HoChieuSo() {
                 <X className="w-6 h-6" />
               </button>
 
-              <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-gray-100">
+              <div className="flex items-center space-x-3 mb-6 max-lg:pr-8 pb-4 border-b border-gray-100">
                 <div className="p-2.5 bg-blue-50 rounded-2xl text-blue-600">
                   <FileText className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-2xl font-black text-gray-900">Chi tiết vé điện tử</h2>
+                  <h2 className="text-2xl max-md:text-xl font-black text-gray-900">Chi tiết vé điện tử</h2>
                   <p className="text-sm text-gray-600">Mã đặt tour: <span className="font-mono font-semibold">{selectedBookingForDetail.bookingCode}</span></p>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
                 {/* Left side: Tour details */}
                 <div className="lg:col-span-7 space-y-6">
                   <div className="relative rounded-2xl overflow-hidden shadow-md">
@@ -1831,11 +1831,11 @@ export default function HoChieuSo() {
                 <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
                   <div className="bg-white border border-blue-100 rounded-2xl p-4 text-xs text-slate-600 space-y-3 shadow-sm">
                     <h5 className="font-bold text-slate-900 border-b border-slate-100 pb-2">Thông tin xác thực vé</h5>
-                    <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-3 gap-y-2">
+                    <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-x-3 gap-y-2 max-lg:min-w-0">
                       <span>Mã đơn</span>
                       <span className="font-bold text-right">{selectedBookingForDetail.id}</span>
                       <span>Tour</span>
-                      <span className="font-bold text-right whitespace-nowrap text-[11px]">{selectedBookingForDetail.tourName}</span>
+                      <span className="font-bold text-right whitespace-nowrap max-lg:whitespace-normal text-[11px]">{selectedBookingForDetail.tourName}</span>
                       <span>Khởi hành</span>
                       <span className="font-bold text-right">{formatDate(selectedBookingForDetail.departureDate)}</span>
                       <span>Trạng thái</span>
@@ -1857,7 +1857,7 @@ export default function HoChieuSo() {
                                 </span>
                                 <span className="whitespace-nowrap">{layTenNhomTuoi(p.nhomTuoi)}</span>
                               </div>
-                              <div className="flex items-center gap-1.5 pl-3">
+                              <div className="flex items-center gap-1.5 pl-3 max-md:flex-col max-md:items-start">
                                 <span className="whitespace-nowrap">SĐT: {p.soDienThoai || 'Chưa cập nhật'}</span>
                                 <span className="text-slate-300">-</span>
                                 <span className="whitespace-nowrap">CCCD: {p.cccd || 'Chưa cập nhật'}</span>
@@ -1909,7 +1909,7 @@ export default function HoChieuSo() {
                       <span>Thuế & Phụ phí:</span>
                       <span className="font-semibold text-gray-850 text-green-600">Đã bao gồm</span>
                     </div>
-                    <div className="grid grid-cols-[128px_minmax(0,1fr)] gap-x-3 gap-y-1 border-t pt-2 mt-2">
+                    <div className="grid grid-cols-[128px_minmax(0,1fr)] max-md:grid-cols-1 gap-x-3 gap-y-1 border-t pt-2 mt-2 max-lg:min-w-0">
                       <span>Voucher áp dụng</span>
                       <span className="font-semibold text-right">{selectedBookingForDetail.voucherCode || 'Không áp dụng'}</span>
                       <span>Số tiền gốc</span>
@@ -1921,7 +1921,7 @@ export default function HoChieuSo() {
                       <span>Điểm xanh dự kiến</span>
                       <span className="font-semibold text-right text-green-600">+{selectedBookingForDetail.expectedGreenPoints || 0} điểm</span>
                     </div>
-                    <div className="grid grid-cols-[112px_minmax(0,1fr)] gap-x-3 gap-y-1 border-t pt-2 mt-2">
+                    <div className="grid grid-cols-[112px_minmax(0,1fr)] max-md:grid-cols-1 gap-x-3 gap-y-1 border-t pt-2 mt-2 max-lg:min-w-0">
                       <span>Mã giao dịch</span>
                       <span className="font-semibold text-right break-all">{selectedBookingForDetail.paymentTransactionId || 'Chưa ghi nhận'}</span>
                       <span>Phương thức</span>
@@ -1985,8 +1985,8 @@ export default function HoChieuSo() {
 
       {/* Cancellation Confirmation Modal */}
       {selectedBookingForCancel && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-gray-100 relative animate-fade-in text-center">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 customer-modal">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-gray-100 relative animate-fade-in text-center max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => setSelectedBookingForCancel(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-50 transition-colors"
@@ -2032,14 +2032,14 @@ export default function HoChieuSo() {
             <div className="flex space-x-3">
               <button
                 onClick={() => setSelectedBookingForCancel(null)}
-                className="flex-1 py-3 border border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-colors text-xs"
+                className="flex-1 py-3 border border-gray-300 text-gray-700 rounded-xl font-bold hover:bg-gray-50 transition-colors text-xs max-lg:min-w-0"
               >
                 Giữ lại chuyến đi
               </button>
               <button
                 disabled={!cancellationReason.trim()}
                 onClick={handleConfirmCancel}
-                className={`flex-1 py-3 rounded-xl font-bold transition-all text-xs text-white ${cancellationReason.trim()
+                className={`flex-1 py-3 rounded-xl font-bold transition-all text-xs text-white max-lg:min-w-0 ${cancellationReason.trim()
                   ? 'bg-red-600 hover:bg-red-700 shadow-md'
                   : 'bg-gray-300 cursor-not-allowed'
                   }`}
@@ -2053,8 +2053,8 @@ export default function HoChieuSo() {
 
       {/* Detailed Tour Review Modal */}
       {selectedBookingForReview && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border border-gray-100 relative animate-fade-in">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 customer-modal">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border border-gray-100 relative animate-fade-in max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => setSelectedBookingForReview(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-50 transition-colors"
@@ -2062,7 +2062,7 @@ export default function HoChieuSo() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center space-x-3 mb-6">
+            <div className="flex items-center space-x-3 mb-6 max-lg:pr-8">
               <div className="p-2.5 bg-green-50 rounded-2xl text-green-600">
                 <Star className="w-6 h-6 fill-current text-green-500" />
               </div>
@@ -2078,19 +2078,19 @@ export default function HoChieuSo() {
                 <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Đánh giá chung</span>
                 <span className="text-sm font-black text-slate-900">{reviewStars}/5</span>
               </div>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-2 max-lg:min-w-0">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     key={star}
                     type="button"
                     onClick={() => setReviewStars(star)}
-                    className={`group rounded-2xl border p-2.5 transition-all ${star <= reviewStars
+                    className={`group rounded-2xl border p-2.5 max-md:p-1.5 transition-all ${star <= reviewStars
                       ? 'border-amber-300 bg-amber-50 text-amber-500 shadow-sm'
                       : 'border-slate-200 bg-white text-slate-300 hover:border-amber-200 hover:bg-amber-50/40'
                       }`}
                   >
                     <Star
-                      className={`mx-auto w-7 h-7 transition-transform group-hover:scale-110 ${star <= reviewStars
+                      className={`mx-auto w-7 h-7 max-md:w-5 max-md:h-5 transition-transform group-hover:scale-110 ${star <= reviewStars
                         ? 'text-yellow-400 fill-current'
                         : 'text-gray-300'
                         }`}
@@ -2109,19 +2109,19 @@ export default function HoChieuSo() {
                 <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Đánh giá hướng dẫn viên</span>
                 <span className="text-sm font-black text-blue-700">{reviewGuideStars}/5</span>
               </div>
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-5 gap-2 max-lg:min-w-0">
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     key={star}
                     type="button"
                     onClick={() => setReviewGuideStars(star)}
-                    className={`group rounded-2xl border p-2.5 transition-all ${star <= reviewGuideStars
+                    className={`group rounded-2xl border p-2.5 max-md:p-1.5 transition-all ${star <= reviewGuideStars
                       ? 'border-blue-300 bg-white text-blue-600 shadow-sm'
                       : 'border-blue-100 bg-white/70 text-slate-300 hover:border-blue-200'
                       }`}
                   >
                     <Star
-                      className={`mx-auto w-6 h-6 transition-transform group-hover:scale-110 ${star <= reviewGuideStars
+                      className={`mx-auto w-6 h-6 max-md:w-5 max-md:h-5 transition-transform group-hover:scale-110 ${star <= reviewGuideStars
                         ? 'text-yellow-400 fill-current'
                         : 'text-gray-300'
                         }`}
@@ -2197,8 +2197,8 @@ export default function HoChieuSo() {
 
       {/* Tour Complaint Ticket Modal */}
       {selectedBookingForComplaint && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border border-gray-100 relative animate-fade-in">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 customer-modal">
+          <div className="bg-white rounded-3xl max-w-xl w-full p-8 shadow-2xl border border-gray-100 relative animate-fade-in max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => setSelectedBookingForComplaint(null)}
               className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 p-2 rounded-full hover:bg-gray-50 transition-colors"
@@ -2206,7 +2206,7 @@ export default function HoChieuSo() {
               <X className="w-5 h-5" />
             </button>
 
-            <div className="flex items-center space-x-3 mb-6">
+            <div className="flex items-center space-x-3 mb-6 max-lg:pr-8">
               <div className="p-2.5 bg-red-50 rounded-2xl text-red-650">
                 <ShieldAlert className="w-6 h-6 text-red-650" />
               </div>
@@ -2286,8 +2286,8 @@ export default function HoChieuSo() {
 
       {/* Password Change Modal */}
       {showChangePassword && (
-        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 animate-fade-in">
-          <div className="bg-white rounded-3xl w-full max-w-md p-7 shadow-2xl relative animate-slide-up border border-slate-100">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 animate-fade-in customer-modal">
+          <div className="bg-white rounded-3xl w-full max-w-md p-7 shadow-2xl relative animate-slide-up border border-slate-100 max-md:p-4 md:max-lg:p-6">
             <button
               onClick={() => {
                 setShowChangePassword(false);
@@ -2370,7 +2370,7 @@ export default function HoChieuSo() {
       {/* Toast Notification */}
       {toast && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-[100] animate-fadeIn">
-          <div className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl border backdrop-blur-md min-w-[320px] max-w-lg ${toast.type === 'success'
+          <div className={`flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl border backdrop-blur-md min-w-[320px] max-w-lg max-lg:min-w-0 max-lg:w-[calc(100vw-2rem)] ${toast.type === 'success'
             ? 'bg-emerald-50/95 border-emerald-200 text-emerald-800'
             : toast.type === 'error'
               ? 'bg-red-50/95 border-red-200 text-red-800'
@@ -2382,7 +2382,7 @@ export default function HoChieuSo() {
               {toast.type === 'error' && <AlertTriangle className="w-4.5 h-4.5 text-white" />}
               {toast.type === 'info' && <Bell className="w-4.5 h-4.5 text-white" />}
             </div>
-            <p className="text-xs font-bold flex-1 leading-relaxed">{toast.message}</p>
+            <p className="text-xs font-bold flex-1 leading-relaxed max-lg:min-w-0">{toast.message}</p>
             <button onClick={() => setToast(null)} className="text-current opacity-50 hover:opacity-100 p-1 rounded-full transition-opacity flex-shrink-0">
               <X className="w-3.5 h-3.5" />
             </button>

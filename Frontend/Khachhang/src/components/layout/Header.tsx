@@ -1,4 +1,5 @@
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
+import * as Dialog from '@radix-ui/react-dialog';
 import { User, Menu, X, Bell, LogOut, HelpCircle, Search, ChevronDown, AlertCircle, Send } from 'lucide-react';
 import { useState, useRef, useEffect, useCallback } from 'react';
 import CuaSoXacThuc from '../modals/CuaSoXacThuc';
@@ -21,6 +22,7 @@ type HeaderNotification = {
 const READ_NOTIFICATIONS_KEY = 'kh-read-notifications';
 
 export default function Header() {
+  const location = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [isLoggedIn, setIsLoggedIn] = useState(hasActiveSession);
@@ -38,6 +40,19 @@ export default function Header() {
   const categoryRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLDivElement>(null);
   const notificationRef = useRef<HTMLDivElement>(null);
+  // Drawer state belongs only to navigation; business and API state are unchanged.
+  useEffect(() => {
+    setIsMenuOpen(false);
+  }, [location.key]);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeOnDesktop = () => {
+      if (desktop.matches) setIsMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
+  }, []);
   const tourCategories = [
     { id: 'beach', name: 'Biển Đảo', icon: '🏖️' },
     { id: 'mountain', name: 'Miền Núi', icon: '⛰️' },
@@ -273,7 +288,7 @@ export default function Header() {
   return (
     <>
       <header className="bg-white shadow-sm sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-md:px-4">
           <div className="flex items-center justify-between h-16">
             {/* Shared Digital Travel brand */}
             <Link to="/" className="flex items-center space-x-2 text-blue-600 hover:text-blue-700" title="Về trang chủ">
@@ -282,9 +297,9 @@ export default function Header() {
             </Link>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex items-center space-x-4 flex-1 mx-8">
+            <nav className="hidden lg:flex items-center space-x-4 flex-1 mx-8 max-lg:min-w-0">
               {/* Search Bar - Left */}
-              <div className="relative flex-1 max-w-xl" ref={searchRef}>
+              <div className="relative flex-1 max-w-xl max-lg:min-w-0" ref={searchRef}>
                 <div className="relative">
                   <input
                     type="text"
@@ -375,7 +390,7 @@ export default function Header() {
             </nav>
 
             {/* User Actions */}
-            <div className="hidden md:flex items-center space-x-2">
+            <div className="hidden lg:flex items-center space-x-2">
               {/* Notification Bell - only when logged in */}
               {isLoggedIn && (
                 <div className="relative" ref={notificationRef}>
@@ -500,18 +515,32 @@ export default function Header() {
             </div>
 
             {/* Mobile Menu Button */}
-            <button
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-gray-100"
-            >
-              {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
-          {/* Mobile Menu */}
-          {isMenuOpen && (
-            <div className="md:hidden py-4 border-t">
-              <nav className="flex flex-col space-y-4">
+            <Dialog.Root open={isMenuOpen} onOpenChange={setIsMenuOpen}>
+              <Dialog.Trigger asChild>
+                <button type="button" aria-label="Mở menu điều hướng" className="lg:hidden p-2 rounded-lg hover:bg-gray-100">
+                  <Menu className="w-6 h-6" />
+                </button>
+              </Dialog.Trigger>
+              <Dialog.Portal>
+                <Dialog.Overlay className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm customer-modal" />
+                <Dialog.Content aria-describedby={undefined} className="customer-drawer fixed inset-y-0 left-0 z-[60] flex w-[min(20rem,calc(100vw-2rem))] min-w-0 flex-col overflow-y-auto overflow-x-hidden bg-white p-4 shadow-2xl">
+                  <div className="mb-6 flex items-center justify-between gap-3">
+                    <Dialog.Title className="text-lg font-bold text-blue-600">Digital Travel</Dialog.Title>
+                    <Dialog.Close asChild>
+                      <button type="button" aria-label="Đóng menu điều hướng" className="shrink-0 rounded-lg p-2 hover:bg-gray-100"><X className="h-6 w-6" /></button>
+                    </Dialog.Close>
+                  </div>
+                  <div className="mb-5 flex min-w-0 gap-2">
+                    <input aria-label="Tìm kiếm tour" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter') handleSearchSubmit(); }} placeholder="Tìm kiếm tour..." className="min-w-0 flex-1 rounded-lg border border-gray-200 px-3 py-2 text-sm max-lg:min-w-0" />
+                    <button type="button" aria-label="Tìm kiếm" onClick={handleSearchSubmit} className="shrink-0 rounded-lg bg-blue-600 p-2 text-white"><Search className="h-5 w-5" /></button>
+                  </div>
+                  <nav aria-label="Điều hướng chính" className="mb-5 flex flex-col gap-1 border-b border-gray-200 pb-5">
+                    <Link to="/" onClick={() => setIsMenuOpen(false)} className="rounded-lg px-3 py-3 text-gray-700 hover:bg-blue-50">Trang chủ</Link>
+                    {tourCategories.map(category => <Link key={category.id} to={`/?category=${category.id}`} onClick={() => setIsMenuOpen(false)} className="rounded-lg px-3 py-3 text-gray-700 hover:bg-blue-50">{category.icon} {category.name}</Link>)}
+                    <Link to="/about" onClick={() => setIsMenuOpen(false)} className="rounded-lg px-3 py-3 text-gray-700 hover:bg-blue-50">Về chúng tôi</Link>
+                    <button type="button" onClick={() => { setIsMenuOpen(false); setShowFAQ(true); }} className="rounded-lg px-3 py-3 text-left text-gray-700 hover:bg-blue-50">Trợ giúp & Thông tin</button>
+                  </nav>
+                  <nav aria-label="Tài khoản" className="flex flex-col space-y-4">
                 {isLoggedIn ? (
                   <>
                     <div className="flex items-center justify-between">
@@ -598,22 +627,24 @@ export default function Header() {
                         setShowAuthModal(true);
                         setIsMenuOpen(false);
                       }}
-                      className="text-left px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                      className="text-left px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors max-md:px-4"
                     >
                       Đăng nhập
                     </button>
                   </>
                 )}
-              </nav>
-            </div>
-          )}
+                  </nav>
+                </Dialog.Content>
+              </Dialog.Portal>
+            </Dialog.Root>
+          </div>
         </div>
       </header>
 
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 text-center animate-fade-in">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60] p-4 customer-modal">
+          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-gray-100 text-center animate-fade-in max-md:p-4 md:max-lg:p-6">
             <div className="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
               <AlertCircle className="w-7 h-7 text-red-500" />
             </div>
@@ -640,13 +671,13 @@ export default function Header() {
             <div className="flex gap-3">
               <button
                 onClick={() => setShowLogoutConfirm(false)}
-                className="flex-1 py-2.5 border border-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors text-sm"
+                className="flex-1 py-2.5 border border-gray-200 text-gray-700 rounded-xl font-semibold hover:bg-gray-50 transition-colors text-sm max-lg:min-w-0"
               >
                 Hủy
               </button>
               <button
                 onClick={xuLyDangXuat}
-                className="flex-1 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors text-sm shadow-sm"
+                className="flex-1 py-2.5 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-colors text-sm shadow-sm max-lg:min-w-0"
               >
                 Đăng xuất
               </button>
@@ -656,8 +687,8 @@ export default function Header() {
       )}
 
       {selectedSupportRequest && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60] p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 animate-fade-in">
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-[60] p-4 customer-modal">
+          <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-gray-100 animate-fade-in max-md:p-4 md:max-lg:p-6">
             <div className="flex items-start justify-between gap-4 mb-4">
               <div>
                 <h3 className="text-lg font-extrabold text-gray-900">Cập nhật thông tin bổ sung</h3>
@@ -688,7 +719,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => setSelectedSupportRequest(null)}
-                className="flex-1 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="flex-1 rounded-xl border border-gray-200 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 max-lg:min-w-0"
               >
                 Hủy
               </button>
@@ -696,7 +727,7 @@ export default function Header() {
                 type="button"
                 onClick={guiBoSungHoTro}
                 disabled={!supportReplyContent.trim() || isSubmittingSupportReply}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300"
+                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-300 max-lg:min-w-0"
               >
                 <Send className="h-4 w-4" />
                 {isSubmittingSupportReply ? 'Đang gửi...' : 'Gửi bổ sung'}

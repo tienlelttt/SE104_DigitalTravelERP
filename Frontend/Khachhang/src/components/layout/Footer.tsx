@@ -5,8 +5,8 @@ import digitalTravelLogo from '../../assets/digital-travel-logo.svg';
 export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 max-md:px-4 max-md:py-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
           {/* Company Info */}
           <div>
             <div className="flex items-center space-x-2 text-white mb-4">

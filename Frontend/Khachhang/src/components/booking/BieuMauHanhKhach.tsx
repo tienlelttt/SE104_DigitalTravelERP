@@ -43,7 +43,7 @@ export default function BieuMauHanhKhach({
   };
 
   return (
-    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-blue-600 shadow-sm animate-fadeIn space-y-8">
+    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-blue-600 shadow-sm animate-fadeIn space-y-8 max-md:p-4 md:max-lg:p-6">
       <div className="space-y-4">
         <div>
           <h3 className="text-base font-black text-slate-900 tracking-tight">Loại hình đặt Tour</h3>
@@ -53,7 +53,7 @@ export default function BieuMauHanhKhach({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4">
-          <label className="flex-1 flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-blue-300 transition-all">
+          <label className="flex-1 flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-blue-300 transition-all max-lg:min-w-0">
             <input
               type="radio"
               name="bookingType"
@@ -70,7 +70,7 @@ export default function BieuMauHanhKhach({
             </div>
           </label>
 
-          <label className="flex-1 flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-blue-300 transition-all">
+          <label className="flex-1 flex items-center p-3 border border-slate-200 rounded-xl cursor-pointer hover:border-blue-300 transition-all max-lg:min-w-0">
             <input
               type="radio"
               name="bookingType"
@@ -81,7 +81,7 @@ export default function BieuMauHanhKhach({
               }}
               className="w-4 h-4 text-blue-600 border-slate-300 focus:ring-blue-500/20 mr-3"
             />
-            <div className="flex-1">
+            <div className="flex-1 max-lg:min-w-0">
               <span className="block font-bold text-slate-800 text-sm">Đi theo đoàn / nhóm</span>
               <span className="block text-xs text-slate-500">Đặt chỗ cho nhiều người tham gia</span>
             </div>
@@ -89,7 +89,7 @@ export default function BieuMauHanhKhach({
         </div>
 
         {bookingType === 'group' && (
-          <div className="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <div className="flex flex-col items-start max-md:gap-3 md:flex-row md:items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-100">
             <div>
               <span className="block text-sm font-bold text-slate-800">Số lượng hành khách</span>
               <span className="block text-[10px] text-slate-500 font-medium">Còn trống {availableSeats} chỗ khởi hành</span>
@@ -122,7 +122,7 @@ export default function BieuMauHanhKhach({
           <div key={index} className="space-y-6">
             {index > 0 && <hr className="border-slate-100" />}
 
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div className="flex max-lg:flex-wrap max-lg:gap-2 items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-black text-slate-900 flex items-center space-x-2">
                 <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] text-white font-extrabold ${index === 0 ? 'bg-blue-600' : 'bg-slate-500'
                   }`}>
@@ -137,8 +137,8 @@ export default function BieuMauHanhKhach({
               )}
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
-              <div className="sm:col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 max-lg:min-w-0">
+              <div className="md:col-span-2">
                 <label className="block text-[10px] font-black text-slate-500 mb-1 uppercase tracking-widest">
                   Họ và tên hành khách <span className="text-red-500">*</span>
                 </label>
@@ -209,7 +209,7 @@ export default function BieuMauHanhKhach({
               </div>
 
               {index > 0 && (
-                <div className="sm:col-span-2">
+                <div className="md:col-span-2">
                   <label className="block text-[10px] font-black text-slate-500 mb-1 uppercase tracking-widest">
                     Lưu ý y tế / sức khỏe
                   </label>
