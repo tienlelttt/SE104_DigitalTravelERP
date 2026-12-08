@@ -305,7 +305,7 @@ export default function TrangChu() {
   return (
     <div className="min-h-screen">
       {/* Hero Section - Fullscreen with rotating background */}
-      <div className="relative h-screen flex items-center justify-center text-white overflow-hidden">
+      <div className="relative h-screen max-lg:h-auto max-lg:min-h-[calc(100svh-4rem)] max-lg:py-10 flex items-center justify-center text-white overflow-hidden">
         {/* Stacked background images with crossfade */}
         {heroImages.map((img, idx) => (
           <div
@@ -323,23 +323,23 @@ export default function TrangChu() {
         {/* Overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full max-md:px-4">
+          <div className="text-center mb-12 max-md:mb-6">
+            <h1 className="text-3xl md:text-5xl lg:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
               Khám Phá Việt Nam Cùng
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">
                 Digital Travel
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-gray-100 font-light max-w-2xl mx-auto">
+            <p className="text-base md:text-xl lg:text-2xl text-gray-100 font-light max-w-2xl mx-auto">
               Du lịch thông minh • Bền vững • Trải nghiệm khác biệt
             </p>
           </div>
 
           {/* Search Box */}
-          <div className="bg-white rounded-lg shadow-xl p-6 max-w-4xl mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+          <div className="bg-white rounded-lg shadow-xl p-6 max-w-4xl mx-auto max-md:p-4 md:max-lg:p-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4 max-lg:min-w-0">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">
                   <MapPin className="w-4 h-4 inline mr-1" />
@@ -419,21 +419,21 @@ export default function TrangChu() {
       </div>
 
       {/* Flash Sale Section */}
-      <div className="bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <div className="inline-block bg-white px-6 py-3 rounded-full mb-4 shadow-lg">
-              <span className="bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent font-bold text-xl">🔥 FLASH SALE - ƯU ĐÃI SỐC 🔥</span>
+      <div className="bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 py-16 max-md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-md:px-4">
+          <div className="text-center mb-12 max-md:mb-6">
+            <div className="inline-block bg-white px-6 py-3 rounded-full mb-4 shadow-lg max-md:px-4">
+              <span className="bg-gradient-to-r from-yellow-600 to-orange-600 bg-clip-text text-transparent font-bold text-xl max-md:text-base">🔥 FLASH SALE - ƯU ĐÃI SỐC 🔥</span>
             </div>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 drop-shadow-lg">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-white mb-4 drop-shadow-lg">
               Giảm Đến 30% - Đặt Ngay Hôm Nay!
             </h2>
-            <p className="text-xl text-white opacity-90 drop-shadow-md">
+            <p className="text-xl max-md:text-base text-white opacity-90 drop-shadow-md">
               Chương trình có thời hạn - Nhanh tay đặt tour yêu thích
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
             {allTours
               .filter((t): t is Tour & { originalPrice: number } => typeof t.originalPrice === 'number')
               .sort((a, b) => {
@@ -450,10 +450,10 @@ export default function TrangChu() {
       </div>
 
       {/* Popular Destinations */}
-      <div className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+      <div className="py-16 bg-white max-md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-md:px-4">
+          <div className="text-center mb-12 max-md:mb-6">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
               Điểm Đến Phổ Biến
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
@@ -461,7 +461,7 @@ export default function TrangChu() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-lg:min-w-0">
             {[
               { name: 'Hạ Long', image: 'https://images.unsplash.com/photo-1528127269322-539801943592?w=400' },
               { name: 'Sa Pa', image: 'https://images.unsplash.com/photo-1609412058473-c199497c3c5d?w=400' },
@@ -486,7 +486,7 @@ export default function TrangChu() {
                     className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-4">
-                    <h3 className="text-white font-bold text-xl mb-1">{dest.name}</h3>
+                    <h3 className="text-white font-bold text-xl max-md:text-base mb-1">{dest.name}</h3>
                     <p className="text-white/90 text-sm">{tourCount} tour</p>
                   </div>
                   {selectedDestination === dest.name && (
@@ -502,9 +502,9 @@ export default function TrangChu() {
       </div>
 
       {/* Tour Categories & Top Rated Tours */}
-      <div id="tours" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">
+      <div id="tours" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 max-md:px-4 max-md:py-8">
+        <div className="text-center mb-12 max-md:mb-6">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-extrabold text-gray-900 mb-4">
             {selectedDestination
               ? `Tour ${selectedDestination}`
               : selectedCategory
@@ -530,13 +530,13 @@ export default function TrangChu() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-lg:min-w-0">
           {filteredTours.length > 0 ? (
             paginatedTours.map((tour) => (
               <TourCard key={tour.id} tour={tour} dinhDangGia={dinhDangGia} />
             ))
           ) : (
-            <div className="col-span-3 text-center py-12">
+            <div className="col-span-3 text-center py-12 max-md:py-8">
               <p className="text-gray-500 text-lg">Không tìm thấy tour phù hợp</p>
               <button
                 onClick={() => {
@@ -545,7 +545,7 @@ export default function TrangChu() {
                   setTourPage(1);
                   setSearchParams({});
                 }}
-                className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+                className="mt-4 px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors max-md:px-4"
               >
                 Xem tất cả tour
               </button>
@@ -557,7 +557,7 @@ export default function TrangChu() {
           <div className="mt-10 flex items-center justify-center">
             <nav
               aria-label="Phân trang tour"
-              className="inline-flex items-center gap-2"
+              className="inline-flex items-center gap-2 max-md:gap-1"
             >
               <button
                 type="button"
@@ -608,10 +608,10 @@ export default function TrangChu() {
       </div>
 
       {/* How to Book */}
-      <div className="py-16 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">
+      <div className="py-16 bg-white max-md:py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 max-md:px-4">
+          <div className="text-center mb-12 max-md:mb-6">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
               ĐẶT TOUR chỉ với 4 BƯỚC đơn giản
             </h2>
             <p className="text-lg text-gray-600">
@@ -619,7 +619,7 @@ export default function TrangChu() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
             {[
               { step: '1', icon: '🔍', title: 'Tìm Kiếm Tour', desc: 'Lựa chọn tour yêu thích từ hàng trăm điểm đến' },
               { step: '2', icon: '📝', title: 'Điền Thông Tin', desc: 'Nhập thông tin hành khách và chọn dịch vụ' },
@@ -631,10 +631,10 @@ export default function TrangChu() {
                   {item.step}
                 </div>
                 <div className="text-5xl mb-4">{item.icon}</div>
-                <h3 className="font-bold text-xl text-gray-900 mb-2">{item.title}</h3>
+                <h3 className="font-bold text-xl max-md:text-base text-gray-900 mb-2">{item.title}</h3>
                 <p className="text-gray-600 text-[15px] leading-relaxed max-w-[240px] mx-auto">{item.desc}</p>
                 {idx < 3 && (
-                  <div className="hidden md:block absolute top-10 left-1/2 w-full z-0">
+                  <div className="hidden lg:block absolute top-10 left-1/2 w-full z-0">
                     <div className="border-t-4 border-dashed border-blue-300"></div>
                   </div>
                 )}
@@ -689,7 +689,7 @@ function TourCard({ tour, dinhDangGia }: { tour: any; dinhDangGia: (price: numbe
         </div>
       </div>
 
-      <div className="p-6 flex flex-col flex-1">
+      <div className="p-6 flex flex-col flex-1 max-md:p-4 md:max-lg:p-6 max-lg:min-w-0">
         <h3 className="font-bold text-lg mb-2 text-gray-900 line-clamp-2 min-h-[4rem] leading-snug">{tour.name}</h3>
         <p className="text-gray-600 text-sm mb-2 flex items-center">
           <Clock className="w-4 h-4 mr-1 shrink-0 text-gray-500" />
@@ -701,7 +701,7 @@ function TourCard({ tour, dinhDangGia }: { tour: any; dinhDangGia: (price: numbe
         </p>
 
         <div className="mt-auto">
-          <div className="mb-4 flex items-end justify-between">
+          <div className="mb-4 flex items-end justify-between max-lg:flex-wrap max-lg:gap-2">
             <div>
               {tour.originalPrice ? (
                 <p className="text-gray-400 line-through text-xs h-4 mb-0.5">
@@ -710,7 +710,7 @@ function TourCard({ tour, dinhDangGia }: { tour: any; dinhDangGia: (price: numbe
               ) : (
                 <div className="h-4 mb-0.5"></div>
               )}
-              <p className="text-blue-600 font-bold text-xl leading-none">
+              <p className="text-blue-600 font-bold text-xl max-md:text-base leading-none">
                 {dinhDangGia(tour.price)}
               </p>
             </div>

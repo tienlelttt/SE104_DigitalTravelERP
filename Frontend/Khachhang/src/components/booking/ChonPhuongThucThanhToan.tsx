@@ -23,7 +23,7 @@ export default function ChonPhuongThucThanhToan({ paymentMethod, setPaymentMetho
   ];
 
   return (
-    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-purple-600 shadow-sm space-y-5 animate-fadeIn">
+    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-purple-600 shadow-sm space-y-5 animate-fadeIn max-md:p-4 md:max-lg:p-6">
       <div>
         <h3 className="text-base font-black text-slate-900 tracking-tight">
           Phương thức thanh toán
@@ -48,7 +48,7 @@ export default function ChonPhuongThucThanhToan({ paymentMethod, setPaymentMetho
                 onChange={() => setPaymentMethod(method.id)}
                 className="w-4 h-4 text-blue-600 border-slate-350 focus:ring-blue-500/20 mt-1 cursor-pointer"
               />
-              <div className="flex-1">
+              <div className="flex-1 max-lg:min-w-0">
                 <span className="block font-bold text-slate-800 text-sm group-hover:text-blue-600 transition-colors">
                   {method.title}
                 </span>

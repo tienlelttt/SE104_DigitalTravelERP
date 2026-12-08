@@ -25,7 +25,7 @@ export default function ChonDichVuThem({
   };
 
   return (
-    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-amber-500 shadow-sm space-y-5 animate-fadeIn">
+    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-amber-500 shadow-sm space-y-5 animate-fadeIn max-md:p-4 md:max-lg:p-6">
       <div>
         <h3 className="text-base font-black text-slate-900 tracking-tight flex items-center space-x-2">
           <PlusCircle className="w-4 h-4 text-amber-500" />
@@ -47,9 +47,9 @@ export default function ChonDichVuThem({
           const displayQuantity = Math.max(1, quantity);
 
           return (
-            <div key={service.id} className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <div key={service.id} className="flex flex-col lg:flex-row lg:items-center gap-3">
               <label
-                className={`flex-1 flex items-center justify-between gap-3 p-3.5 rounded-xl border-1 transition-all cursor-pointer group ${isSelected ? 'border-amber-500 bg-amber-50/30' : 'border-slate-100 hover:border-amber-200'
+                className={`flex-1 flex items-center justify-between gap-3 max-md:flex-col max-md:items-start p-3.5 rounded-xl border-1 transition-all cursor-pointer group max-lg:min-w-0 ${isSelected ? 'border-amber-500 bg-amber-50/30' : 'border-slate-100 hover:border-amber-200'
                   }`}
               >
                 <div className="flex min-w-0 items-start gap-3">

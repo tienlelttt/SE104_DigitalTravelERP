@@ -15,7 +15,7 @@ export default function BookingTypeSelection({
   availableSeats
 }: BookingTypeSelectionProps) {
   return (
-    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-blue-600 shadow-sm space-y-5">
+    <div className="bg-white rounded-2xl p-6 border-t-4 border-t-blue-600 shadow-sm space-y-5 max-md:p-4 md:max-lg:p-6">
       <div>
         <h3 className="text-base font-black text-slate-900 tracking-tight">
           Loại hình đặt Tour

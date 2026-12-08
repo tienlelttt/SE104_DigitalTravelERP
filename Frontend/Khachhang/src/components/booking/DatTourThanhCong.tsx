@@ -18,8 +18,8 @@ export default function DatTourThanhCong({
   const isPending = bookingStatus === 'CHO_XAC_NHAN';
 
   return (
-    <div className="fixed inset-0 bg-[#020617]/70 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-fadeIn">
-      <div className="bg-white rounded-[2rem] max-w-md w-full p-8 relative border border-slate-200/50 shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 bg-[#020617]/70 backdrop-blur-md flex items-center justify-center z-50 p-4 animate-fadeIn customer-modal">
+      <div className="bg-white rounded-[2rem] max-w-md w-full p-8 relative border border-slate-200/50 shadow-2xl overflow-hidden max-md:p-4 md:max-lg:p-6">
         {/* Subtle decorative background patterns for premium feel */}
         <div className={`absolute -top-16 -right-16 w-36 h-36 rounded-full blur-2xl opacity-20 pointer-events-none ${isPending ? 'bg-amber-500' : 'bg-green-500'}`} />
         <div className={`absolute -bottom-16 -left-16 w-36 h-36 rounded-full blur-2xl opacity-20 pointer-events-none ${isPending ? 'bg-yellow-500' : 'bg-blue-500'}`} />

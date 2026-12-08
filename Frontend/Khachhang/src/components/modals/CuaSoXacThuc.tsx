@@ -267,8 +267,8 @@ export default function CuaSoXacThuc({ onClose, onLoginSuccess }: AuthModalProps
           : mode === 'reset' ? 'Thiết lập mật khẩu mới cho tài khoản của bạn.' : 'Nhập Email để khôi phục mật khẩu.';
 
   return (
-    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl border border-slate-100">
+    <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 customer-modal">
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 relative shadow-2xl border border-slate-100 max-md:p-4 md:max-lg:p-6">
         <button
           type="button"
           onClick={onClose}
@@ -350,7 +350,7 @@ export default function CuaSoXacThuc({ onClose, onLoginSuccess }: AuthModalProps
                     onKeyDown={(e) => {
                       if (e.key === 'Backspace' && !otp[idx] && idx > 0) document.getElementById(`forgot-otp-${idx - 1}`)?.focus();
                     }}
-                    className="w-12 h-12 text-center text-xl font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50"
+                    className="w-12 h-12 max-md:w-9 max-md:h-11 max-md:shrink-0 max-md:p-0 text-center text-xl font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50"
                   />
                 ))}
               </div>
@@ -394,7 +394,7 @@ export default function CuaSoXacThuc({ onClose, onLoginSuccess }: AuthModalProps
                     onKeyDown={(e) => {
                       if (e.key === 'Backspace' && !otp[idx] && idx > 0) document.getElementById(`reg-otp-${idx - 1}`)?.focus();
                     }}
-                    className="w-12 h-12 text-center text-xl font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50"
+                    className="w-12 h-12 max-md:w-9 max-md:h-11 max-md:shrink-0 max-md:p-0 text-center text-xl font-bold border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-slate-50"
                   />
                 ))}
               </div>

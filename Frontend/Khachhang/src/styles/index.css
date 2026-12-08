@@ -1,6 +1,86 @@
 @import './tailwind.css';
 @import './theme.css';
 
+/* Customer layouts only. Keep all desktop styles at lg (1024px) unchanged. */
+@media (width < 64rem) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 0;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  /* Clip nested shells without creating scroll containers that break sticky headers. */
+  body,
+  #root {
+    overflow-x: clip;
+  }
+
+  .customer-app :where(.flex, .grid) > * {
+    min-width: 0;
+  }
+
+  .customer-app :where(p, h1, h2, h3, h4, h5, span, a),
+  .customer-drawer :where(p, span, a) {
+    overflow-wrap: anywhere;
+  }
+
+  .customer-app :where(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .customer-app .flex > svg {
+    flex-shrink: 0;
+  }
+
+  .customer-modal {
+    overscroll-behavior: contain;
+  }
+
+  .customer-modal > div {
+    min-width: 0;
+    max-height: calc(100dvh - 2rem);
+  }
+
+  .customer-modal > div:not(.flex-col) {
+    overflow-y: auto;
+  }
+
+  .customer-modal :where(.overflow-y-auto) {
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+}
+
+.customer-drawer[data-state='open'] {
+  animation: customer-drawer-in 250ms ease-out;
+}
+
+.customer-drawer[data-state='closed'] {
+  animation: customer-drawer-out 200ms ease-in;
+}
+
+@keyframes customer-drawer-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes customer-drawer-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-drawer[data-state] {
+    animation-duration: 1ms;
+  }
+}
+
 @layer base {
   html,
   body,

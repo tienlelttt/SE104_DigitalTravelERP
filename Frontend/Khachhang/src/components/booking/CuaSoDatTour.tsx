@@ -489,8 +489,8 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
   if (expirationNotice) {
     const isPaymentExpired = expirationNotice === 'PAYMENT';
     return (
-      <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md flex items-center justify-center z-[70] p-4">
-        <div className="w-full max-w-sm rounded-3xl bg-white border border-amber-100 shadow-2xl p-6 text-center">
+      <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-md flex items-center justify-center z-[70] p-4 customer-modal">
+        <div className="w-full max-w-sm rounded-3xl bg-white border border-amber-100 shadow-2xl p-6 text-center max-md:p-4 md:max-lg:p-6">
           <div className="w-14 h-14 mx-auto mb-4 rounded-full bg-amber-50 border border-amber-100 flex items-center justify-center">
             <AlertTriangle className="w-7 h-7 text-amber-600" />
           </div>
@@ -522,9 +522,9 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
   const brand = getPaymentBrandInfo();
 
   return (
-    <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-md flex items-center justify-center z-50 p-3 sm:p-4 overflow-hidden animate-fadeIn">
-      <div className="bg-[#f0f4f9] rounded-[2.5rem] max-w-6xl w-full relative shadow-2xl overflow-hidden border border-slate-200/40 flex flex-col h-[calc(100dvh-1.5rem)] sm:h-[92dvh]">
-        <div className="shrink-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 px-6 sm:px-8 py-5 relative">
+    <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-md flex items-center justify-center z-50 p-3 sm:p-4 overflow-hidden animate-fadeIn customer-modal">
+      <div className="bg-[#f0f4f9] rounded-[2.5rem] max-md:rounded-2xl max-w-6xl w-full relative shadow-2xl overflow-hidden border border-slate-200/40 flex flex-col h-[calc(100dvh-1.5rem)] sm:h-[92dvh]">
+        <div className="shrink-0 bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 px-6 sm:px-8 py-5 max-md:py-3 max-lg:pr-14 relative max-md:px-4 md:max-lg:px-6">
           <button
             onClick={onClose}
             type="button"
@@ -534,13 +534,13 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
             <X className="w-5 h-5" />
           </button>
 
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 max-md:gap-2">
             {showQrPayment ? (
               <div className="space-y-1">
                 <span className="text-[10px] font-black text-amber-100 uppercase tracking-widest bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/20">
                   Cổng Thanh toán Trực tuyến
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+                <h2 className="text-lg sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
                   Quét Mã QR Thanh Toán
                 </h2>
                 <p className="text-xs text-blue-100/90 font-medium">
@@ -552,7 +552,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
                 <span className="text-[10px] font-black text-blue-100 uppercase tracking-widest bg-white/15 px-3 py-1 rounded-full">
                   Hệ thống đăng ký Tour Trực Tuyến
                 </span>
-                <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+                <h2 className="text-lg sm:text-2xl font-black text-white tracking-tight flex items-center gap-2">
                   {tour.name}
                 </h2>
                 <p className="text-xs text-blue-100/90 font-medium flex items-center space-x-2">
@@ -572,8 +572,8 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
           </div>
         </div>
 
-        <div className="shrink-0 bg-white border-b border-slate-100 px-6 sm:px-8 pt-4 pb-4 overflow-x-auto scrollbar-none">
-          <div className="relative grid grid-cols-3 min-w-[620px] max-w-4xl mx-auto">
+        <div className="shrink-0 bg-white border-b border-slate-100 px-6 sm:px-8 pt-4 pb-4 overflow-x-auto scrollbar-none max-md:px-4 md:max-lg:px-6">
+          <div className="relative grid grid-cols-3 min-w-[620px] max-lg:w-full max-w-4xl mx-auto max-lg:min-w-0">
             <div className="absolute left-[16.666%] right-[16.666%] top-4 h-0.5 bg-slate-100" />
             <div
               className="absolute left-[16.666%] top-4 h-0.5 bg-green-500 transition-all duration-500"
@@ -583,7 +583,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
               const isActive = s.step === currentStep;
               const isCompleted = s.step < currentStep;
               return (
-                <div key={s.step} className="relative flex flex-col items-center text-center px-3">
+                <div key={s.step} className="relative flex flex-col items-center text-center px-3 max-md:px-1">
                   <div className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all duration-300 border-2 ${isActive
                     ? 'bg-blue-600 border-blue-600 text-white shadow-md shadow-blue-500/25 scale-110'
                     : isCompleted
@@ -592,7 +592,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
                     }`}>
                     {isCompleted ? '✓' : s.step}
                   </div>
-                  <span className={`mt-3 text-xs font-bold transition-colors ${isActive ? 'text-blue-600' : 'text-slate-500'}`}>
+                  <span className={`mt-3 text-xs max-md:mt-2 max-md:text-[10px] font-bold transition-colors ${isActive ? 'text-blue-600' : 'text-slate-500'}`}>
                     {s.name}
                   </span>
                 </div>
@@ -601,7 +601,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
           </div>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-8 bg-[#f0f4f9] scrollbar-thin">
+        <div className="min-h-0 flex-1 max-lg:overflow-x-hidden overflow-y-auto p-4 sm:p-8 bg-[#f0f4f9] scrollbar-thin max-md:p-4 md:max-lg:p-6 max-lg:min-w-0">
           {error && (
             <div className="mb-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-bold text-red-700">
               {error}
@@ -609,14 +609,14 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
           )}
 
           {showQrPayment ? (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fadeIn">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fadeIn max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
               <div className="lg:col-span-5 flex flex-col space-y-4">
-                <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-center items-center relative overflow-hidden">
+                <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 text-center flex flex-col justify-center items-center relative overflow-hidden max-md:p-4 md:max-lg:p-6">
                   <div className={`inline-flex items-center gap-2 px-4 py-2 text-white text-xs font-black uppercase tracking-wider rounded-2xl mb-5 bg-gradient-to-r shadow-md ${brand.bg}`}>
                     <span>{brand.logoText}</span>
                   </div>
 
-                  <div className="relative bg-white p-4.5 rounded-[1.8rem] w-64 h-64 border-4 border-slate-100 shadow-inner flex items-center justify-center overflow-hidden mb-4 group transition-all hover:scale-[1.02]">
+                  <div className="relative bg-white p-4.5 rounded-[1.8rem] w-64 h-64 max-md:w-full max-md:max-w-64 max-md:h-auto max-md:aspect-square border-4 border-slate-100 shadow-inner flex items-center justify-center overflow-hidden mb-4 group transition-all hover:scale-[1.02]">
                     <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-red-500 to-amber-500 animate-scan z-10" />
                     {brand.qrImageUrl ? (
                       <img
@@ -666,7 +666,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
               </div>
 
               <div className="lg:col-span-7 space-y-5">
-                <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 space-y-5">
+                <div className="bg-white rounded-[2rem] p-6 shadow-sm border border-slate-100 space-y-5 max-md:p-4 md:max-lg:p-6">
                   <h3 className="text-sm font-black text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-1.5 uppercase tracking-wide">
                     <Lock className="w-4 h-4 text-blue-600" />
                     Thông Tin Chuyển Khoản Chi Tiết
@@ -729,7 +729,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
           ) : (
             <form onSubmit={handleSubmit} id="booking-wizard-form">
               {currentStep === 1 && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
                   <div className="lg:col-span-2 space-y-6 animate-slideIn">
                     <BieuMauHanhKhach
                       passengers={passengers}
@@ -763,7 +763,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
               )}
 
               {currentStep === 2 && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
                   <div className="lg:col-span-2 space-y-6 animate-slideIn">
                     <ChonDichVuThem
                       extraServices={extraServices}
@@ -798,7 +798,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
               )}
 
               {currentStep === 3 && (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 max-md:gap-5 md:max-lg:gap-6 max-lg:min-w-0">
                   <div className="lg:col-span-2 space-y-6 animate-slideIn">
                     <ChonPhuongThucThanhToan
                       paymentMethod={paymentMethod}
@@ -837,7 +837,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
           )}
         </div>
 
-        <div className="shrink-0 bg-slate-50 border-t border-slate-150 px-6 sm:px-8 py-4.5 flex items-center justify-between rounded-b-[2.5rem] z-10 shadow-inner">
+        <div className="shrink-0 bg-slate-50 border-t border-slate-150 px-6 sm:px-8 py-4.5 flex items-center justify-between max-lg:flex-wrap max-lg:gap-3 rounded-b-[2.5rem] z-10 shadow-inner max-md:px-4 md:max-lg:px-6">
           {showQrPayment ? (
             <>
               <button
@@ -853,7 +853,7 @@ export default function CuaSoDatTour({ tour, onClose, onSessionExpired }: Bookin
                 type="button"
                 onClick={handleConfirmTransfer}
                 disabled={isProcessingPayment}
-                className="flex items-center space-x-1.5 px-6 py-3 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white rounded-xl active:scale-95 transition-all text-xs font-black shadow-md shadow-green-500/20"
+                className="flex items-center space-x-1.5 px-6 py-3 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white rounded-xl active:scale-95 transition-all text-xs font-black shadow-md shadow-green-500/20 max-md:px-4"
               >
                 <ShieldCheck className="w-4 h-4 text-green-200 animate-pulse" />
                 <span>Tôi đã chuyển khoản thành công</span>
